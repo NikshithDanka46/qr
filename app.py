@@ -23,6 +23,8 @@ import qrcode.image.svg
 # ─────────────────────────────────────────────
 
 app = Flask(__name__)
+from werkzeug.middleware.proxy_fix import ProxyFix
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'attendr-super-secret-2024-xyz')
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///attendr.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
